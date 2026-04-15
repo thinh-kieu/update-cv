@@ -1,0 +1,32 @@
+/* Paged.js / print-specific rules
+ * Loaded in CvLayout globally. Paged.js polyfill reads @page rules
+ * and transforms the DOM into paginated .pagedjs_page blocks.
+ */
+
+@page {
+  size: A4;
+  margin: 0;  /* Sidebar must bleed to page edge; per-section padding handles safe area */
+}
+
+/* Defensive: page-break rules use legacy syntax (Paged.js 0.4.3 bug with break-inside: avoid) */
+.no-break {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.break-after-page {
+  page-break-after: always;
+  break-after: page;
+}
+
+h1, h2, h3 {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+@media print {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+  }
+}

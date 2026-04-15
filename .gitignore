@@ -137,3 +137,22 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Astro
+.astro/
+
+# Generated PDFs (CV outputs go under dist/pdf/)
+dist/pdf/*.pdf
+
+# Word lockfiles
+~$*.docx
+
+# Claude Code local settings + agent memory
+.claude/
+
+# Plans are local working docs (research, phase breakdowns, reports)
+plans/
+
+# CV YAML files contain personal data — only sample.yaml is committed
+src/content/cv/*.yaml
+!src/content/cv/sample.yaml

@@ -1,0 +1,38 @@
+/* Sioux brand tokens — values sourced from docs/sioux-brand-spec.md */
+:root {
+  /* === Brand === */
+  --color-brand-orange: #F15D03;       /* primary — section headings, orange bar, sidebar fill */
+  --color-brand-orange-alt: #ED7D31;   /* secondary — reserved for table variants */
+
+  /* === Surfaces === */
+  --color-bg: #FFFFFF;                 /* main column background on ALL pages */
+  --color-sidebar-fill: #F15D03;       /* sidebar bg below photo strip */
+  --color-table-header: #F15D03;       /* Additional Work table header row */
+  --color-table-zebra: #F2F2F2;        /* Description band (light gray) */
+  --color-rule: #CCCCCC;               /* horizontal separators between projects */
+
+  /* === Text === */
+  --color-text: #000000;               /* body text, name */
+  --color-text-on-orange: #FFFFFF;     /* sidebar text, table header text */
+  --color-text-muted: #666666;         /* captions */
+  --color-text-accent: #F15D03;        /* section headings, project date ranges */
+
+  /* === Typography === */
+  --font-sans: Helvetica, Arial, "Nimbus Sans", system-ui, sans-serif;
+
+  --fs-8: 8pt;
+  --fs-9: 9pt;
+  --fs-10: 10pt;
+  --fs-11: 11pt;
+  --fs-16: 16pt;
+  --fs-18: 18pt;
+
+  /* === Page geometry === */
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --page-margin: 25mm;
+
+  /* Sidebar is BG-bleed to page edge, but its content padding respects safe area */
+  --sidebar-w: 60mm;
+  --main-w: calc(var(--page-w) - var(--sidebar-w) - var(--page-margin));
+}

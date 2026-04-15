@@ -1,0 +1,52 @@
+# Sample CV — placeholder data for public scaffold.
+# Copy this file to e.g. `jane-doe.yaml` to create a real CV.
+# Any new `*.yaml` in this folder is gitignored (see .gitignore).
+name: "Jane Doe"
+function: "Software Engineer"
+email: "jane.doe@example.com"
+date_of_birth: "1990-01-01"
+nationality: "Example"
+languages:
+  - "English"
+experience_since: 2015
+highest_education: "MSc Computer Science, Example University, 2013-2015"
+hobbies:
+  - "Reading"
+  - "Cycling"
+
+summary: |
+  Short placeholder summary. Replace with your own professional summary
+  describing experience, focus areas, and what you're passionate about.
+
+skills:
+  - { name: "TypeScript", level: 3 }
+  - { name: "React", level: 3 }
+  - { name: "Node.js", level: 2 }
+  - { name: "PostgreSQL", level: 2 }
+  - { name: "Kubernetes", level: 1 }
+
+recent_projects:
+  - period: "2022 — 2024"
+    customer: "Example Corp"
+    function: "Senior Engineer"
+    description: "Led rebuild of core platform serving 1M users."
+    activities:
+      - "Designed service-oriented architecture"
+      - "Mentored 4 engineers"
+    technologies:
+      - "TypeScript"
+      - "React"
+      - "PostgreSQL"
+
+additional_projects:
+  - period: "2020-2022"
+    customer: "Example Startup"
+    function: "Full Stack Engineer"
+    description: "Built MVP from scratch."
+    technologies:
+      - "Vue"
+      - "Django"
+
+courses:
+  - { year: 2023, name: "Distributed Systems Design" }
+  - { year: 2022, name: "Engineering Management" }

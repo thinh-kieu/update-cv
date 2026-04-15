@@ -1,0 +1,30 @@
+---
+/**
+ * Dynamic CV route — one page per YAML file under src/content/cv/.
+ * - sample.yaml        → /cv/sample/
+ * - jane-doe.yaml      → /cv/jane-doe/   (user-created, gitignored)
+ *
+ * Components in Phase 03 will replace this placeholder render.
+ */
+import CvLayout from '../../layouts/cv-layout.astro';
+import { getCollection, getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('cv');
+  return entries.map((entry) => ({ params: { id: entry.id } }));
+}
+
+const { id } = Astro.params;
+if (!id) throw new Error('Missing route param "id"');
+const entry = await getEntry('cv', id);
+if (!entry) throw new Error(`CV entry "${id}" not found in src/content/cv/`);
+const cv = entry.data;
+---
+
+<CvLayout title={`${cv.name} — CV`}>
+  <main style="padding: 25mm;">
+    <h1>{cv.name}</h1>
+    <p>{cv.function}</p>
+    <p><em>Placeholder page — components ship in Phase 03.</em></p>
+  </main>
+</CvLayout>
