@@ -1,91 +1,189 @@
 # Sample CV — placeholder data for public scaffold.
+# Intentionally long / stress-test content: a fictional 30-year senior principal
+# engineer used to verify dynamic multi-page sidebar pagination (Phase 03b).
 # Copy this file to e.g. `jane-doe.yaml` to create a real CV.
 # Any new `*.yaml` in this folder is gitignored (see .gitignore).
-name: "Name Last Name"
-function: "Function"
-email: "example@technologies.nl"
-date_of_birth: "13 January 2003"
+name: "Alexander van den Broek"
+function: "Principal Systems Engineer / Technical Fellow"
+email: "alexander.vandenbroek@technologies.nl"
+date_of_birth: "14 March 1971"
 nationality: "The Netherlands"
 languages:
-  - "Dutch"
-experience_since: 2020
-highest_education: "TU Eindhoven - study"
+  - "Dutch — native"
+  - "English — fluent (C2)"
+  - "German — professional (C1)"
+  - "French — conversational (B1)"
+  - "Japanese — basic (A2)"
+experience_since: 1995
+highest_education: "TU Delft — MSc Electrical Engineering (1995); PDEng Software Technology (1997)"
 hobbies:
-  - "Lorem Ipsum"
+  - "Long-distance cycling (Tour de France amateur routes)"
+  - "Classical piano (Chopin, Debussy repertoire)"
+  - "Home-brewing Belgian ales"
+  - "Amateur astronomy — 8-inch Dobsonian telescope"
+  - "Woodworking — hand-tool furniture"
+  - "Open-source contribution (Linux kernel, LLVM)"
+  - "Chess — FIDE rated 1850"
+  - "Mountaineering — Alps summits"
+  - "Vintage synthesizer restoration"
+  - "Teaching volunteer coding classes"
+  - "Reading history & philosophy"
+  - "Board games — Go, Shogi"
 
 summary: |
-  Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia
-  odio sem nec elit. Nullam quis risus eget urna mollis ornare vel eu leo. Cras
-  justo odio, dapibus ac facilisis in, egestas eget quam. Donec sed odio dui.
+  Principal Systems Engineer with **30 years** of experience across embedded
+  systems, safety-critical software, high-performance computing, and distributed
+  architectures. Led cross-functional teams of 5–80 engineers delivering products
+  in medical imaging, semiconductor lithography, automotive ADAS, industrial
+  automation, and aerospace guidance systems. Deep expertise in real-time
+  operating systems, model-based design, and formal verification. Published
+  author (IEEE, ACM) and regular speaker at Embedded World and Bits&Chips.
+  Passionate about mentoring the next generation of systems engineers and
+  bridging hardware/software co-design with modern cloud-native workflows.
 
 skills:
-  - { name: "C++", level: 3 }
-  - { name: "C#", level: 3 }
-  - { name: "Python", level: 2 }
-  - { name: "Windows", level: 3 }
-  - { name: "Linux", level: 3 }
-  - { name: "UML", level: 2 }
-  - { name: "Visual Studio", level: 3 }
-  - { name: "PyCharm", level: 3 }
+  - { name: "C++ (17/20/23)", level: 3 }
+  - { name: "C (embedded)", level: 3 }
+  - { name: "Rust", level: 2 }
+  - { name: "Python", level: 3 }
+  - { name: "C# / .NET", level: 3 }
+  - { name: "Go", level: 2 }
+  - { name: "Java", level: 2 }
+  - { name: "TypeScript", level: 2 }
+  - { name: "VHDL / Verilog", level: 2 }
+  - { name: "MATLAB / Simulink", level: 3 }
+  - { name: "Linux (kernel + userspace)", level: 3 }
+  - { name: "VxWorks / QNX / FreeRTOS", level: 3 }
+  - { name: "Windows / WinRT", level: 3 }
+  - { name: "Android (AOSP)", level: 2 }
+  - { name: "Docker / Kubernetes", level: 2 }
+  - { name: "Git / Gerrit / GitLab CI", level: 3 }
+  - { name: "CMake / Bazel / Meson", level: 3 }
+  - { name: "UML / SysML", level: 3 }
+  - { name: "ROS / ROS2", level: 2 }
+  - { name: "OpenCV / PCL", level: 3 }
+  - { name: "CUDA / OpenCL", level: 2 }
+  - { name: "TensorFlow / PyTorch", level: 2 }
+  - { name: "Frama-C / Coq (formal methods)", level: 1 }
+  - { name: "DO-178C / IEC 62304 / ISO 26262", level: 3 }
+  - { name: "Agile / SAFe / Kanban", level: 3 }
 
 recent_projects:
-  - period: "Feb 2021 – Apr 2023"
-    customer: "Lorem Ipsum"
-    function: ""
+  - period: "Jan 2022 – Present"
+    customer: "ASML (via Sioux)"
+    function: "Principal Systems Engineer"
     description: |
-      Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget
-      lacinia odio sem nec elit. Nullam quis risus eget urna mollis ornare vel
-      eu leo. Cras justo odio, dapibus ac facilisis in, egestas eget quam.
-      Donec sed odio dui.
-    activities: []
-    technologies: []
-  - period: "Feb 2021 – Apr 2023"
-    customer: "Lorem Ipsum"
-    function: ""
+      Architected the next-generation wafer-alignment subsystem for EUV lithography
+      scanners, coordinating 40+ engineers across mechatronics, optics, and software.
+      Reduced alignment cycle time by 18% while meeting sub-nanometer positioning
+      tolerances. Owned the end-to-end V-model from stakeholder requirements through
+      integration testing on production cluster tools.
+    activities:
+      - "Defined system architecture + interface contracts (SysML)"
+      - "Led weekly architecture review board across 3 sites (NL, US, TW)"
+      - "Mentored 6 junior engineers through senior promotion"
+      - "Presented design to customer CTO + NXP regulatory audit"
+    technologies: ["C++20", "Python", "EtherCAT", "VxWorks", "Simulink", "SysML"]
+  - period: "Jun 2019 – Dec 2021"
+    customer: "Philips Healthcare"
+    function: "Lead Software Architect"
     description: |
-      Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget
-      lacinia odio sem nec elit. Nullam quis risus eget urna mollis ornare vel
-      eu leo. Cras justo odio, dapibus ac facilisis in, egestas eget quam.
-      Donec sed odio dui. Duis mollis, est non commodo luctus, nisi erat
-      porttitor ligula, eget lacinia odio sem nec elit.
-    activities: []
-    technologies: []
-  - period: "Feb 2021 – Apr 2023"
-    customer: "Lorem Ipsum"
-    function: ""
+      Led the software architecture for a new MRI reconstruction pipeline running on
+      GPU clusters. Delivered IEC 62304 class C compliant software achieving 3× speedup
+      over prior generation. Collaborated with radiologists at 5 clinical partners
+      during requirement elicitation and post-market surveillance.
+    activities:
+      - "Migrated legacy reconstruction engine C++03 → C++20 modules"
+      - "Introduced fuzz testing + property-based testing to QA flow"
+      - "Co-authored 2 patents on parallel k-space interpolation"
+    technologies: ["C++20", "CUDA", "Python", "MONAI", "Docker", "Linux RT"]
+  - period: "Mar 2017 – May 2019"
+    customer: "Bosch Automotive Electronics"
+    function: "Senior Technical Lead"
     description: |
-      Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget
-      lacinia odio sem nec elit. Nullam quis risus eget urna mollis ornare vel
-      eu leo. Cras justo odio, dapibus ac facilisis in, egestas eget quam.
-      Donec sed odio dui.
-    activities: []
-    technologies: []
+      Delivered ASIL-D-certified braking controller firmware for a top-3 OEM platform.
+      Introduced formal verification on the safety-critical core using Frama-C,
+      reducing field defect rate by 72% compared to the previous generation. Ran
+      a distributed team of 18 engineers across Germany, Netherlands, and India.
+    activities:
+      - "Established formal-methods center of excellence"
+      - "Delivered on ISO 26262 FMEDA documentation package"
+      - "Rolled out AUTOSAR classic + adaptive proof-of-concept"
+    technologies: ["C (MISRA)", "AUTOSAR", "Frama-C", "CANalyzer", "Simulink"]
+  - period: "Aug 2014 – Feb 2017"
+    customer: "TomTom Automotive"
+    function: "Staff Engineer — Maps Runtime"
+    description: |
+      Re-architected the on-device map-matching and routing engine serving 40+ OEM
+      head units worldwide. Reduced memory footprint by 35% and cold-start latency
+      from 8s to 1.2s. Bridged cloud fleet telemetry ingestion with on-device model
+      updates via OTA.
+    activities:
+      - "Open-sourced core tile reader as `mdkit-lite`"
+      - "Represented TomTom at OpenStreetMap State-of-the-Map EU 2016"
+    technologies: ["C++14", "Lua", "SQLite", "Protobuf", "Jenkins", "Android AOSP"]
+  - period: "Sep 2011 – Jul 2014"
+    customer: "NXP Semiconductors"
+    function: "Senior Firmware Engineer"
+    description: |
+      Designed secure-element firmware for EMV payment terminals deployed across
+      European retail chains. Passed Common Criteria EAL6+ evaluation. Authored
+      secure boot chain still shipping in current LPC product families.
+    activities:
+      - "Led side-channel-attack hardening sprint (DPA, timing)"
+      - "Delivered CC EAL6+ evaluation documentation (300+ pages)"
+    technologies: ["C (MISRA)", "ARM Cortex-M", "Python", "OpenSSL", "Gerrit"]
 
 additional_projects:
-  - period: "2018-2020"
-    customer: "Sioux"
-    function: "SW Engineer"
-    description: "Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum."
-    technologies: ["C++", "C#", "Linux"]
-  - period: "2018-2020"
-    customer: "Sioux"
-    function: "SW Engineer"
-    description: "Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum."
-    technologies: ["C++", "C#", "Linux"]
-  - period: "2018-2020"
-    customer: "Sioux"
-    function: "SW Engineer"
-    description: "Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum."
-    technologies: ["C++", "C#", "Linux"]
-  - period: "2018-2020"
-    customer: "Sioux"
-    function: "SW Engineer"
-    description: "Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum."
-    technologies: ["C++", "C#", "Linux"]
+  - period: "2008–2011"
+    customer: "Océ Technologies (now Canon Production Printing)"
+    function: "Software Engineer — Print Controllers"
+    description: "Color-calibration controller for large-format industrial printers; introduced Scrum to the site."
+    technologies: ["C++", "Python", "VxWorks", "Scrum"]
+  - period: "2005–2008"
+    customer: "FEI Company (now Thermo Fisher)"
+    function: "Embedded Engineer — Electron Microscopy"
+    description: "Detector electronics firmware + acquisition pipeline for TEM/SEM instruments."
+    technologies: ["C", "FPGA (VHDL)", "LabVIEW", "Linux RT"]
+  - period: "2003–2005"
+    customer: "Airbus Defence & Space"
+    function: "Software Engineer — Avionics"
+    description: "DO-178B Level A navigation library for military transport aircraft flight management system."
+    technologies: ["Ada 95", "C", "VxWorks", "DOORS"]
+  - period: "2001–2003"
+    customer: "Nokia Networks"
+    function: "R&D Engineer — GSM BSS"
+    description: "Protocol stack enhancements for 2.5G EDGE base station controllers."
+    technologies: ["C", "OSE RTOS", "ASN.1", "TTCN"]
+  - period: "1999–2001"
+    customer: "ESA / ESTEC"
+    function: "Trainee → Junior Engineer"
+    description: "On-board data-handling software for scientific satellite instrument (Rosetta CONSERT)."
+    technologies: ["C", "Ada", "ERC32 (SPARC)", "RTEMS"]
+  - period: "1997–1999"
+    customer: "KPN Research"
+    function: "Researcher — Network Protocols"
+    description: "Early ATM-over-SDH adaptation layer prototyping; published 2 papers."
+    technologies: ["C", "Solaris", "SunOS", "Tcl/Tk"]
+  - period: "1995–1997"
+    customer: "TU Delft / Philips Research"
+    function: "PDEng Trainee"
+    description: "Real-time scheduling research for consumer DSP platforms; first patent filing."
+    technologies: ["C", "Assembly (TriMedia)", "VxWorks", "UML"]
 
 courses:
-  - { year: 2017, name: "Time Management" }
-  - { year: 2018, name: "Designing User Interfaces" }
-  - { year: 2019, name: "Hands-on VC++" }
-  - { year: 2020, name: "Testing techniques" }
-  - { year: 2021, name: "Purposeful contact with clients" }
+  - { year: 2024, name: "AWS Certified Solutions Architect — Professional" }
+  - { year: 2023, name: "Rust for Embedded — Ferrous Systems" }
+  - { year: 2022, name: "Leading High-Performance Teams — INSEAD Executive Education" }
+  - { year: 2021, name: "Formal Verification with Frama-C — CEA List" }
+  - { year: 2020, name: "Kubernetes CKA + CKS" }
+  - { year: 2019, name: "Deep Learning Specialization — Coursera (Ng)" }
+  - { year: 2018, name: "SAFe 4 Program Consultant (SPC)" }
+  - { year: 2017, name: "ISO 26262 Functional Safety Assessor — TÜV SÜD" }
+  - { year: 2016, name: "IEC 62304 Medical Device Software — BSI" }
+  - { year: 2015, name: "Advanced C++ Template Metaprogramming — Meeting C++" }
+  - { year: 2013, name: "Common Criteria EAL 4+ Evaluator — TNO" }
+  - { year: 2011, name: "Scrum Master + Product Owner (CSM, CSPO)" }
+  - { year: 2009, name: "DO-178B Level A — Sogeti High Tech" }
+  - { year: 2006, name: "Autonomic Communications — Imperial College London" }
+  - { year: 2003, name: "Real-Time Systems — Uppsala Universitet" }
