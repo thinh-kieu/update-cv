@@ -22,9 +22,14 @@ const { title = 'CV — Sioux' } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     {
-      // Dev-only Paged.js polyfill — prod pagination done headlessly by pagedjs-cli
+      // Dev-only Paged.js polyfill — prod pagination done headlessly by pagedjs-cli.
+      // Handler script MUST load before the polyfill so its `afterPageLayout`
+      // hook is registered before the polyfill's auto-pagination IIFE fires.
       import.meta.env.DEV && (
-        <script is:inline src="/paged.polyfill.js"></script>
+        <>
+          <script is:inline src="/paged.polyfill.js"></script>
+          <script is:inline src="/pagedjs-sidebar-handler.js"></script>
+        </>
       )
     }
   </head>

@@ -2,25 +2,53 @@
  * Loaded in cv-layout.astro globally. Paged.js polyfill reads @page rules
  * and transforms the DOM into paginated .pagedjs_page blocks.
  *
- * Two-column layout strategy:
- *   - <aside class="sidebar"> is `position: running(sidebar)` (see sidebar.astro).
- *   - @page { margin-left: 60mm; @left { content: element(sidebar); } }
- *     reserves a 60mm left margin box on every page, full page height
- *     (margin-top/bottom = 0), and renders the sidebar inside it.
- *   - Main content flows in the remaining 150mm width; its own padding
- *     provides top/bottom/right safe area (see .cv-main rules in [id].astro).
+ * Phase 03b layout strategy:
+ *   - Sidebar content is a `float: left` 60mm column (see sidebar.astro) —
+ *     fragments naturally across pages 1..K as needed.
+ *   - `@page { margin: 0 }` gives full-bleed canvas; main-content owns its own padding.
+ *   - `public/pagedjs-sidebar-handler.js` adds `.page-has-sidebar` or `.page-no-sidebar`
+ *     to each `.pagedjs_page` in its `afterPageLayout` hook.
+ *   - Sidebar background (photo + orange fill) is painted by CSS only on pages
+ *     tagged `.page-has-sidebar`. No-sidebar pages keep the default white canvas
+ *     and main-content stretches full-width (handler resets inline margin-left: 0).
  */
 
 @page {
   size: A4;
-  /* T R B L — 0mm top/bottom so the sidebar.png photo strip bleeds to the page edge.
-     60mm left reserves the full-height @left margin box for the sidebar.
-     0mm right because main content uses its own internal padding. */
-  margin: 0 0 0 60mm;
+  margin: 0;
+}
 
-  @left {
-    content: element(sidebar);
-  }
+/* Main content offset past the 60mm sidebar by default; handler resets to 0
+   on pages without a sidebar fragment (full 210mm canvas with 25mm padding). */
+.main-content {
+  margin-left: 60mm;
+  padding: 25mm 25mm 25mm 8mm;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* Sidebar pages — paint the 60mm photo + orange-fill band on the left.
+   Layer 1: sidebar.png (photo strip + logo baked in) at 60mm wide.
+   Layer 2: hard gradient stop at 60mm → solid orange to left of stop, transparent right. */
+.pagedjs_page.page-has-sidebar .pagedjs_pagebox {
+  background-image:
+    url("/assets/sioux/sidebar.png"),
+    linear-gradient(
+      to right,
+      var(--color-sidebar-fill) 0,
+      var(--color-sidebar-fill) 60mm,
+      transparent 60mm,
+      transparent 100%
+    );
+  background-size: 60mm auto, 100% 100%;
+  background-position: top left, top left;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* No-sidebar pages: plain white canvas. Handler sets main-content inline
+   style `margin-left: 0; padding-left: 25mm` so main-col spans full width. */
+.pagedjs_page.page-no-sidebar .pagedjs_pagebox {
+  background: #fff;
 }
 
 /* Defensive: page-break rules use legacy syntax (Paged.js 0.4.3 bug with break-inside: avoid) */
@@ -45,5 +73,28 @@ h3 {
   body {
     font-family: var(--font-sans);
     color: var(--color-text);
+  }
+}
+
+/* Browser preview: render each Paged.js page as a discrete A4 paper sheet
+   with drop shadow, vertical gap, and gray workspace background.
+   Screen-only — zero impact on PDF export. */
+@media screen {
+  body {
+    background: #d8d8d8;
+    margin: 0;
+    padding: 12mm 0;
+  }
+
+  .pagedjs_pages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10mm;
+  }
+
+  .pagedjs_page {
+    background: white;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.22);
   }
 }

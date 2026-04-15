@@ -4,10 +4,12 @@
  * - sample.yaml        → /cv/sample/
  * - jane-doe.yaml      → /cv/jane-doe/   (user-created, gitignored)
  *
- * Two-column layout:
- *   - <Sidebar> is positioned via `position: running(sidebar)` →
- *     Paged.js renders it in each page's @left margin box (see print.css).
- *   - <main> flows as the normal page content; every page inherits sidebar automatically.
+ * Two-column layout (Phase 03b):
+ *   - <Sidebar> is `float: left` 60mm; fragments naturally across pages 1..K.
+ *   - <main class="main-content"> flows in remaining width.
+ *   - Paged.js handler (public/pagedjs-sidebar-handler.js) tags each page
+ *     with `.page-has-sidebar` / `.page-no-sidebar` and resets main-content
+ *     margin inline on no-sidebar pages → full 160mm content width.
  */
 import CvLayout from "../../layouts/cv-layout.astro";
 import Sidebar from "../../components/sidebar.astro";
@@ -44,7 +46,7 @@ const cv = entry.data;
     skills={cv.skills as { name: string; level: 1 | 2 | 3 }[]}
   />
 
-  <main class="cv-main">
+  <main class="main-content">
     <NameBlock name={cv.name} function={cv.function} />
 
     {cv.summary && (
@@ -86,15 +88,3 @@ const cv = entry.data;
     )}
   </main>
 </CvLayout>
-
-<style>
-  /* Main column sits to the right of the 60mm sidebar margin box.
-     Horizontal padding = 8mm gutter (from sidebar) + 15mm right safe area.
-     Vertical padding = 20mm top / bottom for breathing room.
-     No left margin — Paged.js @page left margin already reserves 60mm. */
-  .cv-main {
-    padding: 20mm 15mm 20mm 8mm;
-    color: var(--color-text);
-    background: var(--color-bg);
-  }
-</style>

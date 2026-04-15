@@ -1,16 +1,15 @@
 ---
 /**
- * Left sidebar — persistent on every page via Paged.js `position: running(sidebar)`.
- * Rendered in page `@left` margin box (see src/styles/print.css).
+ * Left sidebar — normal-flow float that fragments across pages 1..K via Paged.js.
  *
- * Visual composition:
- *   background-image: sidebar.png (photo strip top → orange fade → logo)
- *   over-renders on the orange fill area below the logo with:
- *     Details → Skills → Legend → Hobbies (card stack, white text)
+ * Per Phase 03b design:
+ *   - No more `position: running(sidebar)` (would re-render identical sidebar on every page).
+ *   - Sidebar content is a `float: left` 60mm column; it fragments naturally.
+ *   - Page backgrounds (photo + orange fill) are painted by `@page` rules in print.css,
+ *     keyed off `.page-has-sidebar` / `.page-no-sidebar` classes added by
+ *     `public/pagedjs-sidebar-handler.js` (afterPageLayout hook).
  *
- * `.sidebar-card` styles scope to children (`--card-title` is a shared white-text
- * heading, `--card-rule` is a thin white separator). Rules live on the sidebar
- * so child cards stay simple + consistent.
+ * Inner content: Details → Skills → Legend → Hobbies cards, white text, left-aligned.
  */
 import DetailsCard from "./details-card.astro";
 import SkillsCard from "./skills-card.astro";
@@ -45,61 +44,65 @@ const {
 } = Astro.props;
 ---
 
-<aside class="sidebar">
-  <div class="cards">
-    <DetailsCard
-      dateOfBirth={dateOfBirth}
-      nationality={nationality}
-      languages={languages}
-      experienceSince={experienceSince}
-      highestEducation={highestEducation}
-      email={email}
-    />
-    <SkillsCard skills={skills} />
-    <LegendCard />
-    <HobbiesCard hobbies={hobbies} />
-  </div>
+<aside class="sidebar-content">
+  <DetailsCard
+    dateOfBirth={dateOfBirth}
+    nationality={nationality}
+    languages={languages}
+    experienceSince={experienceSince}
+    highestEducation={highestEducation}
+    email={email}
+  />
+  <SkillsCard skills={skills} />
+  <LegendCard />
+  <HobbiesCard hobbies={hobbies} />
 </aside>
 
 <style is:global>
-  /* Sidebar is the target of `position: running(sidebar)` → rendered
-     inside each page's @left margin box. Full 60mm × 297mm area, photo at
-     top fading to solid orange (both baked into sidebar.png background). */
-  .sidebar {
-    position: running(sidebar);
+  /* Float-based sidebar — fragments across pages when content overflows.
+     Background (photo + orange) is painted per-page via @page rules, not on this element.
+     95mm top padding reserves space for the photo + SIOUX logo region of sidebar.png. */
+  .sidebar-content {
+    float: left;
     width: 60mm;
-    height: 297mm;
-    background-image: url("/assets/sioux/sidebar.png");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: top center;
-    background-color: var(--color-sidebar-fill);
+    padding: 95mm 6mm 8mm;
     color: var(--color-text-on-orange);
-    padding: 0 6mm 8mm;
     font-family: var(--font-sans);
-    /* Top padding = space reserved for photo-strip + logo region of sidebar.png */
-    padding-top: 95mm;
-    display: flex;
-    flex-direction: column;
+    text-align: left;
   }
 
-  .sidebar .cards {
-    display: flex;
-    flex-direction: column;
-    gap: 4mm;
+  /* Force left-align on every descendant — kills subtle center-bias in narrow column. */
+  .sidebar-content *,
+  .sidebar-content dl,
+  .sidebar-content dt,
+  .sidebar-content dd {
+    text-align: left;
+  }
+
+  /* Reset browser-default <dd> indent so Details rows left-align with card title. */
+  .sidebar-content dl,
+  .sidebar-content dt,
+  .sidebar-content dd {
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  /* Stack cards vertically with consistent gap (replaces former .cards flex wrapper). */
+  .sidebar-content > .sidebar-card + .sidebar-card {
+    margin-top: 4mm;
   }
 
   /* Shared card styles — used by DetailsCard/SkillsCard/LegendCard/HobbiesCard */
-  .sidebar .sidebar-card {
+  .sidebar-content .sidebar-card {
     color: var(--color-text-on-orange);
   }
-  .sidebar .card-title {
+  .sidebar-content .card-title {
     font-size: var(--fs-11);
     font-weight: 700;
     margin: 0 0 1mm;
     line-height: 1.1;
   }
-  .sidebar .card-rule {
+  .sidebar-content .card-rule {
     border: 0;
     border-top: 0.5pt solid rgba(255, 255, 255, 0.55);
     margin: 0 0 2mm;
