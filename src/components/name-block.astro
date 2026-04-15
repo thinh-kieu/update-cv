@@ -1,0 +1,38 @@
+---
+/**
+ * Page-1 hero name block.
+ * Layout (per sioux-brand-spec.md §Main column page 1):
+ *   | Name Last Name   ← 18pt bold black
+ *   | Function         ← 11pt black
+ * The "|" is a thin orange vertical accent bar (left border). NOT a dark hero region.
+ */
+interface Props {
+  name: string;
+  function: string;
+}
+const { name, function: fn } = Astro.props;
+---
+
+<header class="name-block">
+  <h1>{name}</h1>
+  <p class="function">{fn}</p>
+</header>
+
+<style>
+  .name-block {
+    border-left: 3pt solid var(--color-brand-orange);
+    padding: 0 0 0 6mm;
+    margin: 0 0 8mm;
+  }
+  .name-block h1 {
+    font-size: var(--fs-18);
+    font-weight: 700;
+    margin: 0 0 4mm;
+    color: var(--color-text);
+  }
+  .name-block .function {
+    font-size: var(--fs-11);
+    margin: 0;
+    color: var(--color-text);
+  }
+</style>

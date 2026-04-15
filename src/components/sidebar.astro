@@ -1,0 +1,107 @@
+---
+/**
+ * Left sidebar — persistent on every page via Paged.js `position: running(sidebar)`.
+ * Rendered in page `@left` margin box (see src/styles/print.css).
+ *
+ * Visual composition:
+ *   background-image: sidebar.png (photo strip top → orange fade → logo)
+ *   over-renders on the orange fill area below the logo with:
+ *     Details → Skills → Legend → Hobbies (card stack, white text)
+ *
+ * `.sidebar-card` styles scope to children (`--card-title` is a shared white-text
+ * heading, `--card-rule` is a thin white separator). Rules live on the sidebar
+ * so child cards stay simple + consistent.
+ */
+import DetailsCard from "./details-card.astro";
+import SkillsCard from "./skills-card.astro";
+import LegendCard from "./legend-card.astro";
+import HobbiesCard from "./hobbies-card.astro";
+
+interface Skill {
+  name: string;
+  level: 1 | 2 | 3;
+}
+interface Props {
+  name: string;
+  email?: string;
+  dateOfBirth?: string;
+  nationality?: string;
+  languages?: string[];
+  experienceSince?: number;
+  highestEducation?: string;
+  hobbies?: string[];
+  skills?: Skill[];
+}
+
+const {
+  email,
+  dateOfBirth,
+  nationality,
+  languages,
+  experienceSince,
+  highestEducation,
+  hobbies,
+  skills,
+} = Astro.props;
+---
+
+<aside class="sidebar">
+  <div class="cards">
+    <DetailsCard
+      dateOfBirth={dateOfBirth}
+      nationality={nationality}
+      languages={languages}
+      experienceSince={experienceSince}
+      highestEducation={highestEducation}
+      email={email}
+    />
+    <SkillsCard skills={skills} />
+    <LegendCard />
+    <HobbiesCard hobbies={hobbies} />
+  </div>
+</aside>
+
+<style is:global>
+  /* Sidebar is the target of `position: running(sidebar)` → rendered
+     inside each page's @left margin box. Full 60mm × 297mm area, photo at
+     top fading to solid orange (both baked into sidebar.png background). */
+  .sidebar {
+    position: running(sidebar);
+    width: 60mm;
+    height: 297mm;
+    background-image: url("/assets/sioux/sidebar.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: top center;
+    background-color: var(--color-sidebar-fill);
+    color: var(--color-text-on-orange);
+    padding: 0 6mm 8mm;
+    font-family: var(--font-sans);
+    /* Top padding = space reserved for photo-strip + logo region of sidebar.png */
+    padding-top: 95mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 4mm;
+  }
+
+  /* Shared card styles — used by DetailsCard/SkillsCard/LegendCard/HobbiesCard */
+  .sidebar .sidebar-card {
+    color: var(--color-text-on-orange);
+  }
+  .sidebar .card-title {
+    font-size: var(--fs-11);
+    font-weight: 700;
+    margin: 0 0 1mm;
+    line-height: 1.1;
+  }
+  .sidebar .card-rule {
+    border: 0;
+    border-top: 0.5pt solid rgba(255, 255, 255, 0.55);
+    margin: 0 0 2mm;
+  }
+</style>

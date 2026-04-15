@@ -1,0 +1,53 @@
+---
+/**
+ * Skills card — sidebar. White text on orange.
+ * Each row: skill name left, N gear icons right-aligned.
+ */
+import SkillLevelIcon from "./skill-level-icon.astro";
+
+interface Skill {
+  name: string;
+  level: 1 | 2 | 3;
+}
+interface Props {
+  skills?: Skill[];
+}
+const { skills = [] } = Astro.props;
+---
+
+{
+  skills.length > 0 && (
+    <section class="skills-card sidebar-card">
+      <h3 class="card-title">Skills</h3>
+      <hr class="card-rule" />
+      <ul class="skills-list">
+        {skills.map((s) => (
+          <li class="skill-row">
+            <span class="skill-name">{s.name}</span>
+            <SkillLevelIcon level={s.level} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .skills-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .skill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2mm;
+    font-size: var(--fs-9);
+    line-height: 1.45;
+    margin-bottom: 0.8mm;
+  }
+  .skill-row .skill-name {
+    flex: 1;
+  }
+</style>

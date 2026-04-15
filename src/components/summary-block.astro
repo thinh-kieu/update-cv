@@ -1,0 +1,32 @@
+---
+/**
+ * Summary — markdown string parsed via `marked` → HTML. 10-11pt body.
+ * Security: YAML source is trusted (user's own CV), no user input → safe set:html.
+ */
+import { marked } from "marked";
+
+interface Props {
+  summary: string;
+}
+const { summary } = Astro.props;
+const html = marked.parse(summary, { async: false }) as string;
+---
+
+<div class="summary" set:html={html} />
+
+<style>
+  .summary {
+    font-size: var(--fs-10);
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+  .summary :global(p) {
+    margin: 0 0 2mm;
+  }
+  .summary :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .summary :global(strong) {
+    font-weight: 700;
+  }
+</style>

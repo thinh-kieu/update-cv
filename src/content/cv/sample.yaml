@@ -1,52 +1,91 @@
 # Sample CV — placeholder data for public scaffold.
 # Copy this file to e.g. `jane-doe.yaml` to create a real CV.
 # Any new `*.yaml` in this folder is gitignored (see .gitignore).
-name: "Jane Doe"
-function: "Software Engineer"
-email: "jane.doe@example.com"
-date_of_birth: "1990-01-01"
-nationality: "Example"
+name: "Name Last Name"
+function: "Function"
+email: "example@technologies.nl"
+date_of_birth: "13 January 2003"
+nationality: "The Netherlands"
 languages:
-  - "English"
-experience_since: 2015
-highest_education: "MSc Computer Science, Example University, 2013-2015"
+  - "Dutch"
+experience_since: 2020
+highest_education: "TU Eindhoven - study"
 hobbies:
-  - "Reading"
-  - "Cycling"
+  - "Lorem Ipsum"
 
 summary: |
-  Short placeholder summary. Replace with your own professional summary
-  describing experience, focus areas, and what you're passionate about.
+  Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia
+  odio sem nec elit. Nullam quis risus eget urna mollis ornare vel eu leo. Cras
+  justo odio, dapibus ac facilisis in, egestas eget quam. Donec sed odio dui.
 
 skills:
-  - { name: "TypeScript", level: 3 }
-  - { name: "React", level: 3 }
-  - { name: "Node.js", level: 2 }
-  - { name: "PostgreSQL", level: 2 }
-  - { name: "Kubernetes", level: 1 }
+  - { name: "C++", level: 3 }
+  - { name: "C#", level: 3 }
+  - { name: "Python", level: 2 }
+  - { name: "Windows", level: 3 }
+  - { name: "Linux", level: 3 }
+  - { name: "UML", level: 2 }
+  - { name: "Visual Studio", level: 3 }
+  - { name: "PyCharm", level: 3 }
 
 recent_projects:
-  - period: "2022 — 2024"
-    customer: "Example Corp"
-    function: "Senior Engineer"
-    description: "Led rebuild of core platform serving 1M users."
-    activities:
-      - "Designed service-oriented architecture"
-      - "Mentored 4 engineers"
-    technologies:
-      - "TypeScript"
-      - "React"
-      - "PostgreSQL"
+  - period: "Feb 2021 – Apr 2023"
+    customer: "Lorem Ipsum"
+    function: ""
+    description: |
+      Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget
+      lacinia odio sem nec elit. Nullam quis risus eget urna mollis ornare vel
+      eu leo. Cras justo odio, dapibus ac facilisis in, egestas eget quam.
+      Donec sed odio dui.
+    activities: []
+    technologies: []
+  - period: "Feb 2021 – Apr 2023"
+    customer: "Lorem Ipsum"
+    function: ""
+    description: |
+      Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget
+      lacinia odio sem nec elit. Nullam quis risus eget urna mollis ornare vel
+      eu leo. Cras justo odio, dapibus ac facilisis in, egestas eget quam.
+      Donec sed odio dui. Duis mollis, est non commodo luctus, nisi erat
+      porttitor ligula, eget lacinia odio sem nec elit.
+    activities: []
+    technologies: []
+  - period: "Feb 2021 – Apr 2023"
+    customer: "Lorem Ipsum"
+    function: ""
+    description: |
+      Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget
+      lacinia odio sem nec elit. Nullam quis risus eget urna mollis ornare vel
+      eu leo. Cras justo odio, dapibus ac facilisis in, egestas eget quam.
+      Donec sed odio dui.
+    activities: []
+    technologies: []
 
 additional_projects:
-  - period: "2020-2022"
-    customer: "Example Startup"
-    function: "Full Stack Engineer"
-    description: "Built MVP from scratch."
-    technologies:
-      - "Vue"
-      - "Django"
+  - period: "2018-2020"
+    customer: "Sioux"
+    function: "SW Engineer"
+    description: "Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum."
+    technologies: ["C++", "C#", "Linux"]
+  - period: "2018-2020"
+    customer: "Sioux"
+    function: "SW Engineer"
+    description: "Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum."
+    technologies: ["C++", "C#", "Linux"]
+  - period: "2018-2020"
+    customer: "Sioux"
+    function: "SW Engineer"
+    description: "Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum."
+    technologies: ["C++", "C#", "Linux"]
+  - period: "2018-2020"
+    customer: "Sioux"
+    function: "SW Engineer"
+    description: "Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum."
+    technologies: ["C++", "C#", "Linux"]
 
 courses:
-  - { year: 2023, name: "Distributed Systems Design" }
-  - { year: 2022, name: "Engineering Management" }
+  - { year: 2017, name: "Time Management" }
+  - { year: 2018, name: "Designing User Interfaces" }
+  - { year: 2019, name: "Hands-on VC++" }
+  - { year: 2020, name: "Testing techniques" }
+  - { year: 2021, name: "Purposeful contact with clients" }

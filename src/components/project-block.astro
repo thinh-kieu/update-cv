@@ -1,0 +1,91 @@
+---
+/**
+ * Recent Work Experience — one project block. Header row: "Project: <customer>"
+ * (black left) with period (orange right). Optional description, activities, tech.
+ * Wrapped in .no-break so Paged.js avoids splitting a project across pages.
+ */
+interface Props {
+  period: string;
+  customer: string;
+  function: string;
+  description?: string;
+  activities?: string[];
+  technologies?: string[];
+}
+const { period, customer, function: role, description, activities = [], technologies = [] } =
+  Astro.props;
+---
+
+<article class="project-block no-break">
+  <header class="project-header">
+    <span class="label"><strong>Project:</strong> {customer}</span>
+    <span class="period">{period}</span>
+  </header>
+  {role && <p class="role">{role}</p>}
+  {description && <p class="description">{description}</p>}
+  {
+    activities.length > 0 && (
+      <ul class="activities">
+        {activities.map((a) => (
+          <li>{a}</li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    technologies.length > 0 && (
+      <p class="tech">
+        <strong>Technologies:</strong> {technologies.join(", ")}
+      </p>
+    )
+  }
+</article>
+
+<style>
+  .project-block {
+    padding: 0 0 3mm;
+    margin: 0 0 3mm;
+    border-bottom: 0.5pt solid var(--color-rule);
+    font-size: var(--fs-10);
+    line-height: 1.45;
+  }
+  .project-block:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4mm;
+    margin-bottom: 1mm;
+  }
+  .project-header .label {
+    color: var(--color-text);
+    font-size: var(--fs-10);
+  }
+  .project-header .period {
+    color: var(--color-text-accent);
+    font-size: var(--fs-9);
+    white-space: nowrap;
+  }
+  .role {
+    margin: 0 0 1mm;
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+  .description {
+    margin: 0 0 1.5mm;
+  }
+  .activities {
+    margin: 0 0 1.5mm;
+    padding-left: 4mm;
+  }
+  .activities li {
+    margin-bottom: 0.3mm;
+  }
+  .tech {
+    margin: 0;
+    font-size: var(--fs-9);
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+/**
+ * Skill-level indicator — renders N copies of the Sioux gear PNG inline.
+ * N = 1 (Theoretical) | 2 (Relevant) | 3 (Broad) per sioux-brand-spec.md §Skill level system.
+ */
+interface Props {
+  level: 1 | 2 | 3;
+}
+const { level } = Astro.props;
+const gears = Array.from({ length: level });
+---
+
+<span class="skill-level" aria-label={`Level ${level} of 3`}>
+  {gears.map(() => <img src="/assets/sioux/skill-level-icon.png" alt="" class="gear" />)}
+</span>
+
+<style>
+  .skill-level {
+    display: inline-flex;
+    gap: 1mm;
+    align-items: center;
+  }
+  .skill-level .gear {
+    width: 3.2mm;
+    height: 3.2mm;
+    display: inline-block;
+  }
+</style>

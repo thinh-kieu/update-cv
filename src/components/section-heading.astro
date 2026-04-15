@@ -1,0 +1,29 @@
+---
+/**
+ * Section heading — 16pt orange, bold, bottom thin rule.
+ * Used for: Summary / Recent Work Experience / Additional Work Experience / Further Education.
+ */
+interface Props {
+  title: string;
+  /** Tighter top margin for use right after another heading (e.g. "Courses / Seminars" sub). */
+  sub?: boolean;
+}
+const { title, sub = false } = Astro.props;
+---
+
+<h2 class:list={["section-heading", { sub }]}>{title}</h2>
+
+<style>
+  .section-heading {
+    font-size: var(--fs-16);
+    color: var(--color-text-accent);
+    font-weight: 700;
+    margin: 5mm 0 2mm;
+    padding-bottom: 1mm;
+    line-height: 1.15;
+  }
+  .section-heading.sub {
+    font-size: var(--fs-11);
+    margin: 0 0 3mm;
+  }
+</style>

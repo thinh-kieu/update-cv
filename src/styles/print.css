@@ -1,11 +1,26 @@
 /* Paged.js / print-specific rules
- * Loaded in CvLayout globally. Paged.js polyfill reads @page rules
+ * Loaded in cv-layout.astro globally. Paged.js polyfill reads @page rules
  * and transforms the DOM into paginated .pagedjs_page blocks.
+ *
+ * Two-column layout strategy:
+ *   - <aside class="sidebar"> is `position: running(sidebar)` (see sidebar.astro).
+ *   - @page { margin-left: 60mm; @left { content: element(sidebar); } }
+ *     reserves a 60mm left margin box on every page, full page height
+ *     (margin-top/bottom = 0), and renders the sidebar inside it.
+ *   - Main content flows in the remaining 150mm width; its own padding
+ *     provides top/bottom/right safe area (see .cv-main rules in [id].astro).
  */
 
 @page {
   size: A4;
-  margin: 0;  /* Sidebar must bleed to page edge; per-section padding handles safe area */
+  /* T R B L — 0mm top/bottom so the sidebar.png photo strip bleeds to the page edge.
+     60mm left reserves the full-height @left margin box for the sidebar.
+     0mm right because main content uses its own internal padding. */
+  margin: 0 0 0 60mm;
+
+  @left {
+    content: element(sidebar);
+  }
 }
 
 /* Defensive: page-break rules use legacy syntax (Paged.js 0.4.3 bug with break-inside: avoid) */
@@ -19,7 +34,9 @@
   break-after: page;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   page-break-after: avoid;
   break-after: avoid;
 }

@@ -4,27 +4,97 @@
  * - sample.yaml        → /cv/sample/
  * - jane-doe.yaml      → /cv/jane-doe/   (user-created, gitignored)
  *
- * Components in Phase 03 will replace this placeholder render.
+ * Two-column layout:
+ *   - <Sidebar> is positioned via `position: running(sidebar)` →
+ *     Paged.js renders it in each page's @left margin box (see print.css).
+ *   - <main> flows as the normal page content; every page inherits sidebar automatically.
  */
-import CvLayout from '../../layouts/cv-layout.astro';
-import { getCollection, getEntry } from 'astro:content';
+import CvLayout from "../../layouts/cv-layout.astro";
+import Sidebar from "../../components/sidebar.astro";
+import NameBlock from "../../components/name-block.astro";
+import SectionHeading from "../../components/section-heading.astro";
+import SummaryBlock from "../../components/summary-block.astro";
+import ProjectBlock from "../../components/project-block.astro";
+import ProjectsTable from "../../components/projects-table.astro";
+import CoursesBlock from "../../components/courses-block.astro";
+import { getCollection, getEntry } from "astro:content";
 
 export async function getStaticPaths() {
-  const entries = await getCollection('cv');
+  const entries = await getCollection("cv");
   return entries.map((entry) => ({ params: { id: entry.id } }));
 }
 
 const { id } = Astro.params;
 if (!id) throw new Error('Missing route param "id"');
-const entry = await getEntry('cv', id);
+const entry = await getEntry("cv", id);
 if (!entry) throw new Error(`CV entry "${id}" not found in src/content/cv/`);
 const cv = entry.data;
 ---
 
 <CvLayout title={`${cv.name} — CV`}>
-  <main style="padding: 25mm;">
-    <h1>{cv.name}</h1>
-    <p>{cv.function}</p>
-    <p><em>Placeholder page — components ship in Phase 03.</em></p>
+  <Sidebar
+    name={cv.name}
+    email={cv.email}
+    dateOfBirth={cv.date_of_birth}
+    nationality={cv.nationality}
+    languages={cv.languages}
+    experienceSince={cv.experience_since}
+    highestEducation={cv.highest_education}
+    hobbies={cv.hobbies}
+    skills={cv.skills as { name: string; level: 1 | 2 | 3 }[]}
+  />
+
+  <main class="cv-main">
+    <NameBlock name={cv.name} function={cv.function} />
+
+    {cv.summary && (
+      <>
+        <SectionHeading title="Summary" />
+        <SummaryBlock summary={cv.summary} />
+      </>
+    )}
+
+    {cv.recent_projects.length > 0 && (
+      <>
+        <SectionHeading title="Recent Work Experience" />
+        {cv.recent_projects.map((p) => (
+          <ProjectBlock
+            period={p.period}
+            customer={p.customer}
+            function={p.function}
+            description={p.description}
+            activities={p.activities}
+            technologies={p.technologies}
+          />
+        ))}
+      </>
+    )}
+
+    {cv.additional_projects.length > 0 && (
+      <>
+        <SectionHeading title="Additional Work Experience" />
+        <ProjectsTable projects={cv.additional_projects} />
+      </>
+    )}
+
+    {cv.courses.length > 0 && (
+      <>
+        <SectionHeading title="Further Education" />
+        <SectionHeading title="Courses / Seminars" sub />
+        <CoursesBlock courses={cv.courses} />
+      </>
+    )}
   </main>
 </CvLayout>
+
+<style>
+  /* Main column sits to the right of the 60mm sidebar margin box.
+     Horizontal padding = 8mm gutter (from sidebar) + 15mm right safe area.
+     Vertical padding = 20mm top / bottom for breathing room.
+     No left margin — Paged.js @page left margin already reserves 60mm. */
+  .cv-main {
+    padding: 20mm 15mm 20mm 8mm;
+    color: var(--color-text);
+    background: var(--color-bg);
+  }
+</style>

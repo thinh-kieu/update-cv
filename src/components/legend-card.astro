@@ -1,0 +1,51 @@
+---
+/**
+ * Legend — 3-tier skill-level key rendered in sidebar below Skills.
+ * Icon count → meaning:
+ *   1 gear  = Theoretical knowledge / Beginning practical experience
+ *   2 gears = Relevant practical experience
+ *   3 gears = Broad or very broad experience
+ */
+import SkillLevelIcon from "./skill-level-icon.astro";
+
+const items: { label: string; level: 1 | 2 | 3 }[] = [
+  { label: "Theoretical knowledge / Beginning practical experience", level: 1 },
+  { label: "Relevant practical experience", level: 2 },
+  { label: "Broad or very broad experience", level: 3 },
+];
+---
+
+<section class="legend-card sidebar-card">
+  <h3 class="card-title">Legend</h3>
+  <hr class="card-rule" />
+  <ul class="legend-list">
+    {
+      items.map((i) => (
+        <li class="legend-row">
+          <span class="legend-label">{i.label}</span>
+          <SkillLevelIcon level={i.level} />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .legend-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .legend-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2mm;
+    font-size: var(--fs-8);
+    line-height: 1.3;
+    margin-bottom: 1mm;
+  }
+  .legend-row .legend-label {
+    flex: 1;
+  }
+</style>

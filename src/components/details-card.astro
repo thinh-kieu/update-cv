@@ -1,0 +1,70 @@
+---
+/**
+ * Details card — sidebar. White text on orange.
+ * Rows conditionally render (omit if source YAML field absent).
+ */
+interface Props {
+  dateOfBirth?: string;
+  nationality?: string;
+  languages?: string[];
+  experienceSince?: number;
+  highestEducation?: string;
+  email?: string;
+}
+const {
+  dateOfBirth,
+  nationality,
+  languages = [],
+  experienceSince,
+  highestEducation,
+  email,
+} = Astro.props;
+
+// [label, value] rows — skipped if value is empty
+const rows: [string, string][] = [];
+if (dateOfBirth) rows.push(["Date of Birth", dateOfBirth]);
+if (nationality) rows.push(["Nationality", nationality]);
+if (languages.length) rows.push(["Languages", languages.join(", ")]);
+if (experienceSince !== undefined) rows.push(["Experience since", String(experienceSince)]);
+if (highestEducation) rows.push(["Highest education", highestEducation]);
+if (email) rows.push(["Email", email]);
+---
+
+<section class="details-card sidebar-card">
+  <h3 class="card-title">Details</h3>
+  <hr class="card-rule" />
+  <dl class="rows">
+    {
+      rows.map(([label, value]) => (
+        <div class="row">
+          <dt>{label}:</dt>
+          <dd>{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .details-card .rows {
+    margin: 0;
+    padding: 0;
+  }
+  .details-card .row {
+    display: block;
+    margin-bottom: 1.2mm;
+    font-size: var(--fs-9);
+    line-height: 1.35;
+  }
+  .details-card dt,
+  .details-card dd {
+    display: inline;
+    margin: 0;
+  }
+  .details-card dt {
+    font-weight: 400;
+  }
+  .details-card dt::after {
+    content: " ";
+  }
+</style>

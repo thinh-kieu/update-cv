@@ -1,0 +1,95 @@
+---
+/**
+ * Additional Work Experience table — orange header row, alternating:
+ *   data row (white bg) : Period | Project/customer | Role | Technology
+ *   description row (light-gray band) : colspan 4, "Description" label + text
+ */
+interface AdditionalProject {
+  period: string;
+  customer: string;
+  function: string;
+  description?: string;
+  technologies?: string[];
+}
+interface Props {
+  projects: AdditionalProject[];
+}
+const { projects } = Astro.props;
+---
+
+<table class="additional-work">
+  <thead>
+    <tr>
+      <th>Period</th>
+      <th>Project/customer</th>
+      <th>role</th>
+      <th>Technology</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      projects.map((p) => (
+        <>
+          <tr class="row-data">
+            <td>{p.period}</td>
+            <td>{p.customer}</td>
+            <td>{p.function}</td>
+            <td>{(p.technologies ?? []).join(", ")}</td>
+          </tr>
+          {p.description && (
+            <tr class="row-description">
+              <td colspan="4">
+                <strong>Description</strong>
+                <br />
+                {p.description}
+              </td>
+            </tr>
+          )}
+        </>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .additional-work {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-9);
+    margin: 0 0 4mm;
+  }
+  .additional-work thead th {
+    background: var(--color-table-header);
+    color: var(--color-text-on-orange);
+    font-weight: 700;
+    text-align: center;
+    padding: 1.5mm 2mm;
+    font-size: var(--fs-10);
+  }
+  .additional-work thead th:nth-child(1) { text-align: left; }
+  .additional-work thead th:nth-child(2) { text-align: center; }
+  .additional-work tbody td {
+    padding: 1.5mm 2mm;
+    vertical-align: top;
+  }
+  .additional-work .row-data td {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+  .additional-work .row-data td:nth-child(1) { text-align: left; }
+  .additional-work .row-data td:nth-child(2),
+  .additional-work .row-data td:nth-child(3) { text-align: center; }
+  .additional-work .row-description td {
+    background: var(--color-table-zebra);
+    color: var(--color-text);
+    font-size: var(--fs-9);
+  }
+  .additional-work .row-description strong {
+    display: inline-block;
+    margin-bottom: 0.5mm;
+  }
+  .additional-work tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+</style>
