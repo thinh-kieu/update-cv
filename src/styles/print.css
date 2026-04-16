@@ -1,54 +1,95 @@
 /* Paged.js / print-specific rules
- * Loaded in cv-layout.astro globally. Paged.js polyfill reads @page rules
- * and transforms the DOM into paginated .pagedjs_page blocks.
- *
- * Phase 03b layout strategy:
- *   - Sidebar content is a `float: left` 60mm column (see sidebar.astro) —
- *     fragments naturally across pages 1..K as needed.
- *   - `@page { margin: 0 }` gives full-bleed canvas; main-content owns its own padding.
- *   - `public/pagedjs-sidebar-handler.js` adds `.page-has-sidebar` or `.page-no-sidebar`
- *     to each `.pagedjs_page` in its `afterPageLayout` hook.
- *   - Sidebar background (photo + orange fill) is painted by CSS only on pages
- *     tagged `.page-has-sidebar`. No-sidebar pages keep the default white canvas
- *     and main-content stretches full-width (handler resets inline margin-left: 0).
+ * Phase 01 — chunked running sidebar with full-bleed background:
+ *   - Default `@page` has NO sidebar: 20mm margins all around, main fills
+ *     full width. Matches Sioux reference p2 (sidebar-less pages).
+ *   - Per-chunk `@page :nth(K) { margin-left: 60mm; @left-middle { ... } }`
+ *     rules are emitted dynamically in [id].astro (based on chunk count)
+ *     and injected via <head> slot so they load before pagedjs boots.
+ *   - Sidebar background (photo + orange bleed) painted full-page-height
+ *     on `.pagedjs_page[data-page-number="K"] > .pagedjs_pagebox::before`
+ *     via dynamic CSS. This lets orange touch the page top/bottom/left
+ *     edges (reference p1 behavior) without fighting @page margins.
+ *   - Sidebar CONTENT (cards) lives inside `@left-middle` margin box via
+ *     `position: running(sb-K)` + `content: element(sb-K)`. Cards are
+ *     top-aligned within the margin box.
  */
 
+/* Default: no sidebar, generous margins, main full-width. */
 @page {
   size: A4;
-  margin: 0;
+  margin: 25mm 20mm 25mm 20mm;
 }
 
-/* Main content offset past the 60mm sidebar by default; handler resets to 0
-   on pages without a sidebar fragment (full 210mm canvas with 25mm padding). */
+/* Running-element declarations — pre-declared up to 8 chunks. Kept in HEAD
+   stylesheet because pagedjs 0.4.3 silently ignores `position: running()`
+   rules declared in body-level <style> tags. */
+.chunk-1 { position: running(sb-1); }
+.chunk-2 { position: running(sb-2); }
+.chunk-3 { position: running(sb-3); }
+.chunk-4 { position: running(sb-4); }
+.chunk-5 { position: running(sb-5); }
+.chunk-6 { position: running(sb-6); }
+.chunk-7 { position: running(sb-7); }
+.chunk-8 { position: running(sb-8); }
+
+/* Main content — page @page margins provide outer padding. */
 .main-content {
-  margin-left: 60mm;
-  padding: 25mm 25mm 25mm 8mm;
   color: var(--color-text);
   background: var(--color-bg);
 }
 
-/* Sidebar pages — paint the 60mm photo + orange-fill band on the left.
-   Layer 1: sidebar.png (photo strip + logo baked in) at 60mm wide.
-   Layer 2: hard gradient stop at 60mm → solid orange to left of stop, transparent right. */
-.pagedjs_page.page-has-sidebar .pagedjs_pagebox {
-  background-image:
-    url("/assets/sioux/sidebar.png"),
-    linear-gradient(
-      to right,
-      var(--color-sidebar-fill) 0,
-      var(--color-sidebar-fill) 60mm,
-      transparent 60mm,
-      transparent 100%
-    );
-  background-size: 60mm auto, 100% 100%;
-  background-position: top left, top left;
-  background-repeat: no-repeat, no-repeat;
+/* Sidebar chunk — lives inside @left-middle margin box. No own background
+   (page-level ::before paints the full-bleed sidebar). Just padding to push
+   cards below the photo/logo area, plus card layout rules. */
+.sidebar-chunk {
+  width: 60mm;
+  /* Fill the full @left-middle margin box so padding-top anchors cards
+     directly under the photo/logo area. Without an explicit height, the
+     margin box default-middle-aligns the short chunk → cards drift to
+     mid-page. */
+  height: 247mm;
+  padding: 95mm 6mm 8mm;
+  box-sizing: border-box;
+  color: var(--color-text-on-orange);
+  font-family: var(--font-sans);
+  text-align: left;
 }
 
-/* No-sidebar pages: plain white canvas. Handler sets main-content inline
-   style `margin-left: 0; padding-left: 25mm` so main-col spans full width. */
-.pagedjs_page.page-no-sidebar .pagedjs_pagebox {
-  background: #fff;
+/* Force left-align on every descendant — kills subtle center-bias in narrow column. */
+.sidebar-chunk *,
+.sidebar-chunk dl,
+.sidebar-chunk dt,
+.sidebar-chunk dd {
+  text-align: left;
+}
+
+/* Reset browser-default <dd> indent so Details rows left-align with card title. */
+.sidebar-chunk dl,
+.sidebar-chunk dt,
+.sidebar-chunk dd {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+/* Stack cards vertically with consistent gap. */
+.sidebar-chunk > .sidebar-card + .sidebar-card {
+  margin-top: 4mm;
+}
+
+/* Shared card styles — used by DetailsCard/SkillsCard/LegendCard/HobbiesCard */
+.sidebar-chunk .sidebar-card {
+  color: var(--color-text-on-orange);
+}
+.sidebar-chunk .card-title {
+  font-size: var(--fs-11);
+  font-weight: 700;
+  margin: 0 0 1mm;
+  line-height: 1.1;
+}
+.sidebar-chunk .card-rule {
+  border: 0;
+  border-top: 0.5pt solid rgba(255, 255, 255, 0.55);
+  margin: 0 0 2mm;
 }
 
 /* Defensive: page-break rules use legacy syntax (Paged.js 0.4.3 bug with break-inside: avoid) */

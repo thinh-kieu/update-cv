@@ -21,15 +21,13 @@ const { title = 'CV — Sioux' } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <slot name="head" />
     {
       // Dev-only Paged.js polyfill — prod pagination done headlessly by pagedjs-cli.
-      // Handler script MUST load before the polyfill so its `afterPageLayout`
-      // hook is registered before the polyfill's auto-pagination IIFE fires.
+      // Polyfill MUST load AFTER the `<slot name="head" />` style block, since it
+      // reads CSS (including our per-page margin + sidebar bg rules) on boot.
       import.meta.env.DEV && (
-        <>
-          <script is:inline src="/paged.polyfill.js"></script>
-          <script is:inline src="/pagedjs-sidebar-handler.js"></script>
-        </>
+        <script is:inline src="/paged.polyfill.js"></script>
       )
     }
   </head>

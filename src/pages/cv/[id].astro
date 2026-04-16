@@ -1,24 +1,31 @@
 ---
 /**
  * Dynamic CV route — one page per YAML file under src/content/cv/.
- * - sample.yaml        → /cv/sample/
- * - jane-doe.yaml      → /cv/jane-doe/   (user-created, gitignored)
  *
- * Two-column layout (Phase 03b):
- *   - <Sidebar> is `float: left` 60mm; fragments naturally across pages 1..K.
- *   - <main class="main-content"> flows in remaining width.
- *   - Paged.js handler (public/pagedjs-sidebar-handler.js) tags each page
- *     with `.page-has-sidebar` / `.page-no-sidebar` and resets main-content
- *     margin inline on no-sidebar pages → full 160mm content width.
+ * Phase 01 (chunked running sidebar) layout:
+ *   - `splitSidebarChunks(cv)` returns N chunks sized to fit ~142mm each.
+ *   - Each chunk renders as `<aside class="chunk-K">` declared
+ *     `position: running(sb-K)` (in print.css) and bound to page K's
+ *     `@left-middle` margin box via dynamic `@page :nth(K)` rules.
+ *   - Default `@page` has no sidebar (20mm left margin, full-width main).
+ *     Sidebar pages (:nth(1..N)) override margin-left to 60mm.
+ *   - Sidebar background (photo + orange bleed) is painted on the
+ *     `.pagedjs_page[data-page-number="K"]` pseudo-element so it covers the
+ *     FULL page height (ignoring @page margins) — matches Sioux reference
+ *     p1 where orange touches the top + bottom + left edges.
  */
 import CvLayout from "../../layouts/cv-layout.astro";
-import Sidebar from "../../components/sidebar.astro";
 import NameBlock from "../../components/name-block.astro";
 import SectionHeading from "../../components/section-heading.astro";
 import SummaryBlock from "../../components/summary-block.astro";
 import ProjectBlock from "../../components/project-block.astro";
 import ProjectsTable from "../../components/projects-table.astro";
 import CoursesBlock from "../../components/courses-block.astro";
+import DetailsCard from "../../components/details-card.astro";
+import SkillsCard from "../../components/skills-card.astro";
+import LegendCard from "../../components/legend-card.astro";
+import HobbiesCard from "../../components/hobbies-card.astro";
+import { splitSidebarChunks } from "../../utils/sidebar-chunker";
 import { getCollection, getEntry } from "astro:content";
 
 export async function getStaticPaths() {
@@ -31,20 +38,89 @@ if (!id) throw new Error('Missing route param "id"');
 const entry = await getEntry("cv", id);
 if (!entry) throw new Error(`CV entry "${id}" not found in src/content/cv/`);
 const cv = entry.data;
+
+const chunks = splitSidebarChunks(cv);
+
+// --- Dynamic CSS: per-chunk @page margin + full-bleed sidebar bg ---
+// Rules depend on chunks.length, so they're emitted at build time into
+// <head> (via CvLayout's `head` slot). `position: running(...)` + `.chunk-K`
+// base rules are already in print.css — here we only add the N-variable parts.
+const perChunkPageRules = chunks
+  .map((_, i) => {
+    const n = i + 1;
+    return `
+@page :nth(${n}) {
+  margin-left: 60mm;
+  @left-middle {
+    content: element(sb-${n});
+    width: 60mm;
+    vertical-align: top;
+  }
+}`;
+  })
+  .join("\n");
+
+// Full-bleed sidebar background painted via ::before on `.pagedjs_page`.
+// The pagebox is the 297mm × 210mm full A4 surface (sits at page edges).
+// We target pages 1..N only — remaining pages keep the default white canvas.
+const sidebarPageSelectors = chunks
+  .map((_, i) => `.pagedjs_page[data-page-number="${i + 1}"]`)
+  .join(", ");
+
+const sidebarBgRule = chunks.length
+  ? `
+${sidebarPageSelectors} {
+  position: relative;
+}
+${sidebarPageSelectors} > .pagedjs_pagebox::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60mm;
+  height: 100%;
+  background-image:
+    url("/assets/sioux/sidebar.png"),
+    linear-gradient(to right, var(--color-sidebar-fill), var(--color-sidebar-fill));
+  background-size: 60mm auto, 100% 100%;
+  background-position: top left, top left;
+  background-repeat: no-repeat, no-repeat;
+  z-index: 0;
+}
+/* Cards must layer above the bg pseudo. */
+${sidebarPageSelectors} > .pagedjs_pagebox > * {
+  position: relative;
+  z-index: 1;
+}`
+  : "";
 ---
 
 <CvLayout title={`${cv.name} — CV`}>
-  <Sidebar
-    name={cv.name}
-    email={cv.email}
-    dateOfBirth={cv.date_of_birth}
-    nationality={cv.nationality}
-    languages={cv.languages}
-    experienceSince={cv.experience_since}
-    highestEducation={cv.highest_education}
-    hobbies={cv.hobbies}
-    skills={cv.skills as { name: string; level: 1 | 2 | 3 }[]}
-  />
+  <Fragment slot="head">
+    <style is:global set:html={perChunkPageRules + sidebarBgRule}></style>
+  </Fragment>
+
+  {
+    chunks.map((cards, i) => (
+      <aside class={`sidebar-chunk chunk-${i + 1}`}>
+        {cards.includes("details") && (
+          <DetailsCard
+            dateOfBirth={cv.date_of_birth}
+            nationality={cv.nationality}
+            languages={cv.languages}
+            experienceSince={cv.experience_since}
+            highestEducation={cv.highest_education}
+            email={cv.email}
+          />
+        )}
+        {cards.includes("skills") && (
+          <SkillsCard skills={cv.skills as { name: string; level: 1 | 2 | 3 }[]} />
+        )}
+        {cards.includes("legend") && <LegendCard />}
+        {cards.includes("hobbies") && <HobbiesCard hobbies={cv.hobbies} />}
+      </aside>
+    ))
+  }
 
   <main class="main-content">
     <NameBlock name={cv.name} function={cv.function} />
