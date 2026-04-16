@@ -24,19 +24,33 @@
  */
 
 class SidebarPageTagger extends Paged.Handler {
+  constructor(chunker, polisher, caller) {
+    super(chunker, polisher, caller);
+    this.sidebarPageIndex = 0;
+  }
+
   afterPageLayout(pageEl) {
-    const hasSidebar = !!pageEl.querySelector(".sidebar-content");
+    const sidebar = pageEl.querySelector(".sidebar-content");
+    const hasSidebar = !!sidebar;
     pageEl.classList.add(hasSidebar ? "page-has-sidebar" : "page-no-sidebar");
 
+    if (hasSidebar) {
+      this.sidebarPageIndex++;
+      if (this.sidebarPageIndex > 1) {
+        // Continuation pages: re-apply top gap to clear photo+logo region
+        // of sidebar.png (which repeats on every sidebar page via @page bg).
+        sidebar.style.setProperty("padding-top", "65mm", "important");
+      }
+    }
+
     if (!hasSidebar) {
-      // Reset main-content on this page so it spans the full 210mm width.
-      // Use setProperty with "important" to beat the print.css rule.
       pageEl.querySelectorAll(".main-content").forEach((el) => {
         el.style.setProperty("margin-left", "0", "important");
-        el.style.setProperty("padding-left", "25mm", "important");
+        el.style.setProperty("padding-left", "15mm", "important");
       });
     }
   }
 }
+
 
 Paged.registerHandlers(SidebarPageTagger);
