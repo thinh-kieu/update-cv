@@ -23,7 +23,7 @@
    on pages without a sidebar fragment (full 210mm canvas with 25mm padding). */
 .main-content {
   margin-left: 60mm;
-  margin-top: 10mm;
+  margin-top: 0mm;
   padding: 0mm 15mm 0mm 15mm;
   color: var(--color-text);
   background: var(--color-bg);

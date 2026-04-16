@@ -39,14 +39,14 @@ class SidebarPageTagger extends Paged.Handler {
       if (this.sidebarPageIndex > 1) {
         // Continuation pages: re-apply top gap to clear photo+logo region
         // of sidebar.png (which repeats on every sidebar page via @page bg).
-        sidebar.style.setProperty("padding-top", "75mm", "important");
+        sidebar.style.setProperty("padding-top", "65mm", "important");
       }
     }
 
     if (!hasSidebar) {
       pageEl.querySelectorAll(".main-content").forEach((el) => {
         el.style.setProperty("margin-left", "0", "important");
-        el.style.setProperty("padding-left", "25mm", "important");
+        el.style.setProperty("padding-left", "15mm", "important");
       });
     }
   }

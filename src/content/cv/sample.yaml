@@ -19,16 +19,16 @@ highest_education: "TU Delft — MSc Electrical Engineering (1995); PDEng Softwa
 hobbies:
   - "Long-distance cycling (Tour de France amateur routes)"
   - "Classical piano (Chopin, Debussy repertoire)"
-  - "Home-brewing Belgian ales"
-  - "Amateur astronomy — 8-inch Dobsonian telescope"
-  - "Woodworking — hand-tool furniture"
-  - "Open-source contribution (Linux kernel, LLVM)"
-  - "Chess — FIDE rated 1850"
-  - "Mountaineering — Alps summits"
-  - "Vintage synthesizer restoration"
-  - "Teaching volunteer coding classes"
-  - "Reading history & philosophy"
-  - "Board games — Go, Shogi"
+  # - "Home-brewing Belgian ales"
+  # - "Amateur astronomy — 8-inch Dobsonian telescope"
+  # - "Woodworking — hand-tool furniture"
+  # - "Open-source contribution (Linux kernel, LLVM)"
+  # - "Chess — FIDE rated 1850"
+  # - "Mountaineering — Alps summits"
+  # - "Vintage synthesizer restoration"
+  # - "Teaching volunteer coding classes"
+  # - "Reading history & philosophy"
+  # - "Board games — Go, Shogi"
 
 summary: |
   Principal Systems Engineer with **30 years** of experience across embedded
@@ -51,22 +51,22 @@ skills:
   - { name: "Java", level: 2 }
   - { name: "TypeScript", level: 2 }
   - { name: "VHDL / Verilog", level: 2 }
-  - { name: "MATLAB / Simulink", level: 3 }
-  - { name: "Linux (kernel + userspace)", level: 3 }
-  - { name: "VxWorks / QNX / FreeRTOS", level: 3 }
-  - { name: "Windows / WinRT", level: 3 }
-  - { name: "Android (AOSP)", level: 2 }
-  - { name: "Docker / Kubernetes", level: 2 }
-  - { name: "Git / Gerrit / GitLab CI", level: 3 }
-  - { name: "CMake / Bazel / Meson", level: 3 }
-  - { name: "UML / SysML", level: 3 }
-  - { name: "ROS / ROS2", level: 2 }
-  - { name: "OpenCV / PCL", level: 3 }
-  - { name: "CUDA / OpenCL", level: 2 }
-  - { name: "TensorFlow / PyTorch", level: 2 }
-  - { name: "Frama-C / Coq (formal methods)", level: 1 }
-  - { name: "DO-178C / IEC 62304 / ISO 26262", level: 3 }
-  - { name: "Agile / SAFe / Kanban", level: 3 }
+  # - { name: "MATLAB / Simulink", level: 3 }
+  # - { name: "Linux (kernel + userspace)", level: 3 }
+  # - { name: "VxWorks / QNX / FreeRTOS", level: 3 }
+  # - { name: "Windows / WinRT", level: 3 }
+  # - { name: "Android (AOSP)", level: 2 }
+  # - { name: "Docker / Kubernetes", level: 2 }
+  # - { name: "Git / Gerrit / GitLab CI", level: 3 }
+  # - { name: "CMake / Bazel / Meson", level: 3 }
+  # - { name: "UML / SysML", level: 3 }
+  # - { name: "ROS / ROS2", level: 2 }
+  # - { name: "OpenCV / PCL", level: 3 }
+  # - { name: "CUDA / OpenCL", level: 2 }
+  # - { name: "TensorFlow / PyTorch", level: 2 }
+  # - { name: "Frama-C / Coq (formal methods)", level: 1 }
+  # - { name: "DO-178C / IEC 62304 / ISO 26262", level: 3 }
+  # - { name: "Agile / SAFe / Kanban", level: 3 }
 
 recent_projects:
   - period: "Jan 2022 – Present"
