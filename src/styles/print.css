@@ -16,13 +16,15 @@
 @page {
   size: A4;
   margin: 0;
+  margin-top: 15mm;
 }
 
 /* Main content offset past the 60mm sidebar by default; handler resets to 0
    on pages without a sidebar fragment (full 210mm canvas with 25mm padding). */
 .main-content {
   margin-left: 60mm;
-  padding: 25mm 25mm 25mm 8mm;
+  margin-top: 10mm;
+  padding: 0mm 15mm 0mm 15mm;
   color: var(--color-text);
   background: var(--color-bg);
 }
