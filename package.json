@@ -14,7 +14,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.1.6",
+    "astro": "^6.1.10",
     "js-yaml": "^4.1.0",
     "marked": "^16.4.0"
   },
